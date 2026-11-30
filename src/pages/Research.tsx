@@ -70,7 +70,7 @@ export function Research() {
             <div className="flex flex-col gap-1">
               <SectionHead>{t.title}</SectionHead>
               <p className="m-0 text-[16px]" style={{ color: "var(--ink-3)" }}>
-                {t.lab}
+                {t.lab}{entry ? ` · ${entry.dates}` : ""}
               </p>
             </div>
             <p className="m-0">{t.line}</p>

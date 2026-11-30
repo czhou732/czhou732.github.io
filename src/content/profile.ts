@@ -46,10 +46,10 @@ export type Thread = {
 export const threads: Thread[] = [
   {
     key: "model",
-    title: "Computational models",
+    title: "Reward-learning model",
     lab: "SAND Lab, USC",
-    line: "Now simulating, in Dr. Read's Virtual Personality neural network model, whether low wanting, heightened threat and general slowing produce different patterns of talking. Earlier, a Rescorla-Wagner simulation of anhedonia showed that lower choice consistency reduced earned reward far more than a lower learning rate (28.5% vs. 3.1%).",
-    /* Peter approved this wording 2026-11-29. Virtual Personality work is in progress: no results on the site. */
+    line: "In a Rescorla-Wagner simulation of anhedonia, lower choice consistency reduced earned reward far more than a lower learning rate (28.5% vs. 3.1%).",
+    /* 2026-11-29: Virtual Personality (PSYC 450) work stays off the site until it has a result (Peter). Read no longer has a lab (retiring); this line is the 2025-26 PSYC 490X work. */
     href: "/research/#model",
   },
   {
