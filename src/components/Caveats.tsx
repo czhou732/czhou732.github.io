@@ -1,27 +1,29 @@
 import { benchmark, keyCaveats, methodCaveats } from "../content/findings";
-import { Side } from "./Margin";
 
-/** The two caveats a skimmer must see, set in the margin beside Figure 1. */
+/** The two caveats a reader must see, set under Figure 1. */
 export function ReadBeforeCiting() {
   return (
-    <Side label="Caveats">
+    <div className="flex flex-col gap-1 text-[16px]" style={{ color: "var(--ink-3)" }}>
+      <p className="m-0 font-semibold" style={{ color: "var(--ink)" }}>
+        Caveats
+      </p>
       {keyCaveats.map((c) => (
-        <p key={c} className="m-0" style={{ color: "var(--ink-2)" }}>
+        <p key={c} className="m-0">
           {c}
         </p>
       ))}
-    </Side>
+    </div>
   );
 }
 
 /** Everything else, one click away rather than gone. */
 export function Methods() {
   return (
-    <details className="bm-details max-w-[66ch]">
-      <summary className="u-label cursor-pointer" style={{ color: "var(--ink-2)" }}>
+    <details className="bm-details">
+      <summary className="cursor-pointer text-[16px]" style={{ color: "var(--ink-3)" }}>
         Datasets, methods and remaining caveat
       </summary>
-      <p className="m-0 mt-3 text-[14.5px] leading-relaxed" style={{ color: "var(--ink-3)" }}>
+      <p className="m-0 mt-3 text-[15px] leading-relaxed" style={{ color: "var(--ink-3)" }}>
         {benchmark.streams
           .map(
             (st) =>

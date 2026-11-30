@@ -43,15 +43,15 @@ export function Cite() {
   }
 
   return (
-    <div id="cite" className="flex scroll-mt-24 flex-col gap-3">
+    <div id="cite" className="flex scroll-mt-8 flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <span className="u-label" style={{ color: "var(--ink-2)" }}>
+        <span className="font-semibold">
           Cite the preprint
         </span>
         <button
           type="button"
           onClick={copy}
-          className="cursor-pointer border px-3 py-2 font-mono text-[10.5px] tracking-[0.1em] uppercase"
+          className="cursor-pointer border px-3 py-1.5 font-serif text-[15px]"
           style={{ borderColor: "var(--rule)", color: "var(--ink)", background: "transparent", borderRadius: 2 }}
         >
           {state === "copied" ? "Copied" : state === "failed" ? "Press Cmd/Ctrl+C" : "Copy BibTeX"}

@@ -1,4 +1,5 @@
-import { Page, Section, SectionHead, SHELL } from "../components/Page";
+import type React from "react";
+import { Page, Section, SectionHead } from "../components/Page";
 import {
   education,
   interests,
@@ -13,78 +14,68 @@ import {
   type RefKind,
 } from "../content/cv";
 
-const KINDS: RefKind[] = ["preprint", "open-science", "in-prep", "presented"];
 import { profile } from "../content/profile";
 
-/** The CV opens like a printed page: a heavy rule, then the person. The portrait
-    is an ink halftone, so it takes the same ink as the type. */
+const KINDS: RefKind[] = ["preprint", "open-science", "in-prep", "presented"];
+
+const MUTED = { color: "var(--ink-3)" } as const;
+
 function Masthead() {
   return (
-    <div className={`${SHELL} pt-[clamp(2.5rem,6vw,4rem)] pb-[clamp(0.5rem,2vw,1rem)]`}>
-      <div
-        className="flex flex-col gap-6 border-t-2 pt-6 sm:flex-row sm:items-center sm:gap-10"
-        style={{ borderColor: "var(--ink)" }}
-      >
-        <div className="duo h-[132px] w-[132px] shrink-0 rounded-[2px] sm:h-[168px] sm:w-[168px]">
-          <img
-            src="/portrait.webp"
-            width={512}
-            height={512}
-            alt="Portrait of Chengdong (Peter) Zhou"
-          />
-        </div>
-        <div className="flex flex-col gap-4">
-          <h1 className="u-display m-0 max-w-[18ch] text-[clamp(1.8rem,3.4vw,2.5rem)]">
-            {profile.name}
-          </h1>
-          <p className="m-0 max-w-[54ch] text-[18px] leading-[1.55]" style={{ color: "var(--ink-2)" }}>
-            Department of Psychology, University of Southern California
-          </p>
-          <p className="u-label m-0">
-            {profile.contact.email} · Los Angeles, CA
-          </p>
-        </div>
+    <section className="flex flex-wrap items-center gap-8">
+      <img
+        src="/portrait.webp"
+        width={120}
+        height={120}
+        alt="Portrait of Chengdong (Peter) Zhou"
+        className="h-[120px] w-[120px] flex-none rounded-full object-cover"
+      />
+      <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
+        <h1 className="m-0 text-[clamp(1.9rem,4.5vw,2.25rem)] leading-[1.2] font-semibold">
+          {profile.name}
+        </h1>
+        <p className="m-0" style={MUTED}>
+          Department of Psychology, University of Southern California
+        </p>
+        <p className="m-0 text-[16px]">
+          <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+          <span style={MUTED}> · Los Angeles, CA</span>
+        </p>
       </div>
-    </div>
+    </section>
   );
 }
 
-function Rail({ label, sub }: { label: string; sub?: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="u-label tnum" style={{ color: "var(--ink-2)" }}>
-        {label}
-      </span>
-      {sub && <span className="u-label leading-snug">{sub}</span>}
-    </div>
-  );
-}
-
+/** One CV entry: title line, place and dates, then bullets. */
 function Row({ e }: { e: Entry }) {
   return (
-    <div
-      className="grid gap-x-8 gap-y-3 border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]"
-      style={{ borderColor: "var(--rule-2)" }}
-    >
-      <Rail label={e.dates} sub={e.where} />
-      <div className="flex flex-col gap-2.5">
-        <div className="flex flex-col gap-1">
-          <h3 className="m-0 text-[1.02rem] font-semibold tracking-[-0.008em]">
-            {e.role}
-          </h3>
-          <p className="m-0 text-[15.5px]" style={{ color: "var(--ink-2)" }}>
-            {e.org}
-          </p>
-          {e.meta && <p className="u-label m-0 normal-case leading-relaxed">{e.meta}</p>}
-        </div>
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+    <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col">
+        <p className="m-0 font-semibold">{e.role}</p>
+        <p className="m-0">{e.org}</p>
+        <p className="m-0 text-[16px]" style={MUTED}>
+          {[e.where, e.dates, e.meta].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+      {e.points.length > 0 && (
+        <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[17px]">
           {e.points.map((p) => (
-            <li key={p} className="max-w-[64ch] text-[15.5px]">
-              {p}
-            </li>
+            <li key={p}>{p}</li>
           ))}
         </ul>
-      </div>
+      )}
+    </div>
+  );
+}
+
+/** Label on the left, text on the right on wide screens. */
+function Pair({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[9.5rem_1fr]">
+      <dt className="text-[16px]" style={MUTED}>
+        {label}
+      </dt>
+      <dd className="m-0">{children}</dd>
     </div>
   );
 }
@@ -94,78 +85,46 @@ export function Cv() {
     <Page current="/cv/">
       <Masthead />
 
-      <Section first>
+      <Section className="gap-5">
         <SectionHead>Education</SectionHead>
-        <div className="flex flex-col">
-          {education.map((ed) => (
-            <div
-              key={ed.school}
-              className="grid gap-x-8 gap-y-3 border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]"
-              style={{ borderColor: "var(--rule-2)" }}
-            >
-              <Rail label={ed.dates} sub={ed.where} />
-              <div className="flex flex-col gap-1.5">
-                <h3 className="m-0 text-[1.02rem] font-semibold tracking-[-0.008em]">
-                  {ed.school}
-                </h3>
-                <p className="m-0 text-[15.5px]" style={{ color: "var(--ink-2)" }}>
-                  {ed.degree}
-                </p>
-                <p className="u-label m-0 normal-case">{ed.points.join(" · ")}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        {education.map((ed) => (
+          <div key={ed.school} className="flex flex-col">
+            <p className="m-0 font-semibold">{ed.school}</p>
+            <p className="m-0">{ed.degree}</p>
+            <p className="m-0 text-[16px]" style={MUTED}>
+              {[ed.where, ed.dates, ...ed.points].join(" · ")}
+            </p>
+          </div>
+        ))}
       </Section>
 
       <Section>
         <SectionHead>Research interests</SectionHead>
-        <dl className="m-0 flex flex-col">
+        <dl className="m-0 flex flex-col gap-3">
           {interests.map((it) => (
-            <div
-              key={it.label}
-              className="grid gap-x-8 gap-y-1 border-t py-4 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]"
-              style={{ borderColor: "var(--rule-2)" }}
-            >
-              <dt className="u-label" style={{ color: "var(--ink-2)" }}>
-                {it.label}
-              </dt>
-              <dd className="m-0 max-w-[62ch] text-[16px]" style={{ color: "var(--ink)" }}>
-                {it.text}
-              </dd>
-            </div>
+            <Pair key={it.label} label={it.label}>
+              {it.text}
+            </Pair>
           ))}
         </dl>
       </Section>
 
-      <Section>
+      <Section className="gap-6">
         <SectionHead>Research experience</SectionHead>
-        <div className="flex flex-col">
-          {research.map((e) => (
-            <Row key={e.role + e.org} e={e} />
-          ))}
-        </div>
-        <p className="m-0">
-          <a href="/research/" className="u-hit font-mono text-[10.5px] tracking-[0.08em] uppercase">
-            More on the Research page
-          </a>
-        </p>
+        {research.map((e) => (
+          <Row key={e.role + e.org} e={e} />
+        ))}
       </Section>
 
       {KINDS.map((k) => (
         <Section key={k} id={k === "preprint" ? "publications" : k}>
           <SectionHead>{KIND_LABEL[k]}</SectionHead>
-          {/* Reference-list form: hanging indent, authors first, link last. */}
-          <ol className="m-0 flex list-none flex-col gap-4 p-0">
+          <ol className="m-0 flex list-none flex-col gap-3 p-0 text-[17px]">
             {publications
               .filter((p) => p.kind === k)
               .map((p) => (
-                <li
-                  key={p.title + p.year}
-                  className="max-w-[68ch] pl-[1.75rem] text-[15.5px] leading-relaxed [text-indent:-1.75rem]"
-                >
-                  <span style={{ color: "var(--ink)" }}>{p.authors}</span> ({p.year}).{" "}
-                  <span style={{ color: "var(--ink)" }}>{p.title}</span>
+                <li key={p.title + p.year} className="pl-7 [text-indent:-1.75rem]">
+                  {p.authors} ({p.year}). <i>{p.title}</i>
                   {p.descriptor ? ` ${p.descriptor}` : ""}. {p.venue}.
                   {p.href && (
                     <>
@@ -179,64 +138,43 @@ export function Cv() {
         </Section>
       ))}
 
-      <Section id="software">
+      <Section id="software" className="gap-6">
         <SectionHead>Research software</SectionHead>
-        <div className="flex flex-col">
-          {software.map((s) => (
-            <Row
-              key={s.name}
-              e={{ role: s.name, org: s.tags, dates: s.dates, points: s.points }}
-            />
-          ))}
-        </div>
+        {software.map((s) => (
+          <Row key={s.name} e={{ role: s.name, org: s.tags, dates: s.dates, points: s.points }} />
+        ))}
       </Section>
 
       <Section>
         <SectionHead>Fellowships and awards</SectionHead>
-        <dl className="m-0 flex flex-col">
+        <dl className="m-0 flex flex-col gap-3">
           {honors.map((h) => (
-            <div
-              key={h.name}
-              className="grid gap-x-8 gap-y-1 border-t py-4 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]"
-              style={{ borderColor: "var(--rule-2)" }}
-            >
-              <dt className="u-label tnum" style={{ color: "var(--ink-2)" }}>
-                {h.year}
-              </dt>
-              <dd className="m-0 flex max-w-[62ch] flex-col gap-0.5 text-[15.5px]" style={{ color: "var(--ink)" }}>
-                <span>{h.name}</span>
-                {h.note && (
-                  <span className="u-label normal-case leading-relaxed">{h.note}</span>
-                )}
-              </dd>
-            </div>
+            <Pair key={h.name} label={h.year}>
+              {h.name}
+              {h.note && (
+                <span className="block text-[16px]" style={MUTED}>
+                  {h.note}
+                </span>
+              )}
+            </Pair>
           ))}
         </dl>
       </Section>
 
-      <Section>
+      <Section className="gap-6">
         <SectionHead>Clinical and service experience</SectionHead>
-        <div className="flex flex-col">
-          {service.map((e) => (
-            <Row key={e.role + e.org} e={e} />
-          ))}
-        </div>
+        {service.map((e) => (
+          <Row key={e.role + e.org} e={e} />
+        ))}
       </Section>
 
       <Section>
         <SectionHead>Skills</SectionHead>
-        <dl className="m-0 flex flex-col">
+        <dl className="m-0 flex flex-col gap-3">
           {skills.map((s) => (
-            <div
-              key={s.group}
-              className="grid gap-x-8 gap-y-1 border-t py-4 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]"
-              style={{ borderColor: "var(--rule-2)" }}
-            >
-              <dt className="u-label" style={{ color: "var(--ink-2)" }}>
-                {s.group}
-              </dt>
-              <dd className="m-0 max-w-[62ch] text-[15.5px]">{s.items}</dd>
-            </div>
+            <Pair key={s.group} label={s.group}>
+              {s.items}
+            </Pair>
           ))}
         </dl>
       </Section>

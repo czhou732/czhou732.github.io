@@ -135,7 +135,7 @@ export function Benchmark() {
                   textAnchor="middle"
                   fill="var(--ink-3)"
                   style={{
-                    font: '500 10.5px var(--font-mono)',
+                    font: '500 13px var(--font-serif)',
                     letterSpacing: "0.06em",
                     fontVariantNumeric: "tabular-nums",
                   }}
@@ -162,7 +162,7 @@ export function Benchmark() {
               textAnchor="middle"
               fill="var(--ink-2)"
               style={{
-                font: '500 10px var(--font-mono)',
+                font: '500 12.5px var(--font-serif)',
                 letterSpacing: "0.12em",
               }}
             >
@@ -184,7 +184,7 @@ export function Benchmark() {
                       y={y - 1}
                       fill="var(--ink)"
                       style={{
-                        font: '600 11px var(--font-mono)',
+                        font: '600 13.5px var(--font-serif)',
                         letterSpacing: "0.1em",
                       }}
                     >
@@ -196,7 +196,7 @@ export function Benchmark() {
                     y={y + (first ? 0 : -1)}
                     fill="var(--ink-3)"
                     style={{
-                      font: '400 10px var(--font-mono)',
+                      font: '400 12.5px var(--font-serif)',
                       letterSpacing: "0.04em",
                     }}
                   >
@@ -233,7 +233,7 @@ export function Benchmark() {
                     textAnchor="end"
                     fill={voice ? "var(--series-voice)" : "var(--ink-2)"}
                     style={{
-                      font: '500 10.5px var(--font-mono)',
+                      font: '500 13px var(--font-serif)',
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
@@ -250,7 +250,7 @@ export function Benchmark() {
 
 
       <figcaption
-        className="m-0 max-w-[76ch] font-mono text-[11px] leading-relaxed"
+        className="m-0 max-w-[76ch] text-[14px] leading-relaxed"
         style={{ color: "var(--ink-3)" }}
       >
         <b style={{ color: "var(--ink-2)", fontWeight: 600 }}>Fig. 1</b>{" "}

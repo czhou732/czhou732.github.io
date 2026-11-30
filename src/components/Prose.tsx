@@ -5,18 +5,16 @@
  */
 export function Prose({ body }: { body: string }) {
   const blocks = body.split(/\n\n+/).map((b) => b.trim()).filter(Boolean);
-  let section = 0;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {blocks.map((block, i) => {
         if (block.startsWith("## ")) {
           return (
             <h2
               key={i}
-              className="mt-6 mb-0 max-w-[34ch] text-[1.18rem] leading-snug font-semibold tracking-[-0.014em] [font-stretch:106%]"
+              className="mt-4 mb-0 text-[21px] leading-snug font-semibold"
             >
-              <span className="sect-mark">§&nbsp;{++section}</span>
               {block.slice(3)}
             </h2>
           );
@@ -25,20 +23,19 @@ export function Prose({ body }: { body: string }) {
           return (
             <figcaption
               key={i}
-              className="m-0 max-w-[62ch] border-l-2 pl-4 font-mono text-[11.5px] leading-relaxed"
-              style={{ borderColor: "var(--rule)", color: "var(--ink-3)" }}
+              className="m-0 text-[15px] leading-relaxed"
+              style={{ color: "var(--ink-3)" }}
             >
               {block.slice(5)}
             </figcaption>
           );
         }
         return (
-          <p key={i} className="m-0 max-w-[68ch] text-[17px] leading-[1.72]">
+          <p key={i} className="m-0 leading-[1.7]">
             {block}
           </p>
         );
       })}
-      <div className="orn" aria-hidden="true" />
     </div>
   );
 }

@@ -46,22 +46,23 @@ export type Thread = {
 export const threads: Thread[] = [
   {
     key: "model",
-    title: "Model",
-    lab: "SAND Lab · USC",
-    line: "In a Rescorla-Wagner simulation of anhedonia, lower choice consistency cut earned reward far more than a lower learning rate (28.5% vs. 3.1%).",
+    title: "Computational models",
+    lab: "SAND Lab, USC",
+    line: "Now simulating, in Dr. Read's Virtual Personality neural network model, whether low wanting, heightened threat and general slowing produce different patterns of talking. Earlier, a Rescorla-Wagner simulation of anhedonia showed that lower choice consistency reduced earned reward far more than a lower learning rate (28.5% vs. 3.1%).",
+    /* Peter approved this wording 2026-11-29. Virtual Personality work is in progress: no results on the site. */
     href: "/research/#model",
   },
   {
     key: "signal",
-    title: "Signal",
-    lab: "iLab · USC Viterbi",
+    title: "Voice",
+    lab: "iLab, USC Viterbi",
     line: "ClinicalWhisper, an open-source pipeline that analyzes clinical interview audio on the local machine, and a preregistered benchmark of voice against fMRI for anhedonia.",
     href: "/research/#signal",
   },
   {
     key: "circuit",
-    title: "Circuit",
-    lab: "NIMH · Experimental Therapeutics",
+    title: "MEG",
+    lab: "NIMH Experimental Therapeutics & Pathophysiology Branch",
     line: "Lempel-Ziv complexity of source-localized MEG in 57 patients with depression; in exploratory analyses, insula broadband complexity tracked MADRS severity.",
     href: "/research/#circuit",
   },

@@ -51,7 +51,7 @@ export function ResultsTable() {
                         className="py-2.5 pr-4 text-left align-top font-normal"
                       >
                         <span className="flex flex-col">
-                          <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase" style={{ color: "var(--ink)" }}>
+                          <span className="text-[15px] font-semibold" style={{ color: "var(--ink)" }}>
                             {st.label}
                           </span>
                           <span className="u-label normal-case">n = {st.n}</span>
@@ -59,11 +59,11 @@ export function ResultsTable() {
                       </th>
                     )}
                     <td className="py-2.5 pr-4">{e.model}</td>
-                    <td className="py-2.5 pr-4 text-right font-mono text-[13px]">{fmt(e.auc)}</td>
-                    <td className="py-2.5 pr-4 text-right font-mono text-[13px]">
+                    <td className="py-2.5 pr-4 text-right text-[15px]">{fmt(e.auc)}</td>
+                    <td className="py-2.5 pr-4 text-right text-[15px]">
                       {fmt(e.lo)} to {fmt(e.hi)}
                     </td>
-                    <td className="py-2.5 text-right font-mono text-[13px]">
+                    <td className="py-2.5 text-right text-[15px]">
                       {isBest ? `.${best[st.key].p.replace(".", "")}` : ""}
                     </td>
                   </tr>
@@ -74,7 +74,7 @@ export function ResultsTable() {
         </table>
       </div>
       <figcaption
-        className="m-0 max-w-[76ch] font-mono text-[11px] leading-relaxed"
+        className="m-0 max-w-[76ch] text-[14px] leading-relaxed"
         style={{ color: "var(--ink-3)" }}
       >
         <b style={{ color: "var(--ink-2)", fontWeight: 600 }}>Table 1</b> Primary
