@@ -351,7 +351,7 @@ export const service: Entry[] = [
     org: "Crisis Text Line",
     dates: "Feb 2024 – present",
     points: [
-      "Supported 200+ texters in crisis over 200+ volunteer hours via SMS; typically 2 concurrent conversations and about 5 texters per shift.",
+      "Supported 300+ texters in crisis over 200+ volunteer hours via SMS; typically 2 concurrent conversations and about 5 texters per shift.",
     ],
   },
   {
