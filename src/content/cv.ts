@@ -196,16 +196,6 @@ export const publications: Publication[] = [
     href: "https://doi.org/10.64898/2026.06.08.728970",
   },
   {
-    authors: "Zhou, C., et al.",
-    year: "2026",
-    title:
-      "The dopaminergic voice: Cross-modal benchmarking of acoustic prosody and ventral striatal BOLD for anhedonia classification",
-    descriptor: "[Pre-registration]",
-    venue: "OSF",
-    kind: "open-science",
-    href: "https://osf.io/4d6ey",
-  },
-  {
     authors: "Zhou, C.",
     year: "2026",
     title:
@@ -235,6 +225,16 @@ export const publications: Publication[] = [
     kind: "open-science",
     doi: "10.5281/zenodo.20559790",
     href: "https://doi.org/10.5281/zenodo.20559790",
+  },
+  {
+    authors: "Zhou, C., et al.",
+    year: "2026",
+    title:
+      "The dopaminergic voice: Cross-modal benchmarking of acoustic prosody and ventral striatal BOLD for anhedonia classification",
+    descriptor: "[Pre-registration]",
+    venue: "OSF",
+    kind: "open-science",
+    href: "https://osf.io/4d6ey",
   },
   {
     authors: "Zhou, C., et al.",
