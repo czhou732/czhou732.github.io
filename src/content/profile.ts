@@ -33,13 +33,13 @@ export const profile = {
     source: "Wang Anshi, “A Trip to Baochan Mountain” (1054). My translation.",
   },
 
-  /** "Outside the lab" on Home. Peter's dictation, approved 2026-12-03 (sunset version). Caption months come from the camera EXIF (Sony ZV-1 II, no GPS); the palms place is not recorded. */
+  /** "Outside the lab" on Home. Peter's dictation, approved 2026-12-03 (sunset version). Caption months come from the camera EXIF (Sony ZV-1 II, no GPS); places are from Peter. */
   outside: {
     text: "When I take photos, I look for visual coherence, usually colors that stay in one family, often earth tones. Lately I’ve been drawn to the light around sunset. I wasn’t out on photo trips for these; I was just spending time somewhere, and taking pictures was part of it. I also work out. For me it’s a way to meditate, recover from work, and feel in control, because consistent input gives a reliable, consistent output. I read maps for fun; the place I most want to see is Socotra.",
     photos: [
       { src: "/photos/la-skyline.webp", alt: "Downtown Los Angeles at sunset, seen through silhouetted trees from the hills", caption: "Los Angeles, March 2026" },
       { src: "/photos/barcelona-tower.webp", alt: "The bell tower of Santa Maria del Mar at the end of a narrow street in Barcelona", caption: "Barcelona, June 2025" },
-      { src: "/photos/palms.webp", alt: "Tall palm trees and an American flag above a parking lot of white cars in evening light", caption: "October 2025" },
+      { src: "/photos/palms.webp", alt: "Tall palm trees and an American flag above a parking lot of white cars in evening light", caption: "Los Angeles, October 2025" },
     ],
   },
 

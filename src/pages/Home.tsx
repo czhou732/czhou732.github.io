@@ -107,7 +107,7 @@ export function Home() {
       <Section>
         <SectionHead>Outside the lab</SectionHead>
         <p className="m-0">{profile.outside.text}</p>
-        <div className="grid max-w-[540px] grid-cols-3 gap-2 sm:gap-3">
+        <div className="mx-auto grid w-full max-w-[540px] grid-cols-3 gap-2 sm:gap-3">
           {profile.outside.photos.map((p) => (
             <figure key={p.src} className="m-0 flex flex-col gap-1">
               <img
