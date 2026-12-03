@@ -77,7 +77,7 @@ export function Home() {
             {profile.name}
           </h1>
           <p className="m-0" style={{ color: "var(--ink-3)" }}>
-            B.A. Psychology, {usc.school}, {usc.dates.replace("Expected", "expected")}. NIH UGSP Scholar.
+            B.A. Psychology, {usc.school}, {usc.dates.replace("Expected", "expected")}. NIH UGSP Scholar. Applying to PhD programs for Fall 2027.
           </p>
           <p className="m-0 mt-1 flex flex-wrap gap-x-5 gap-y-1 text-[16px]">
             {linkRow.map((l) => (
@@ -86,8 +86,45 @@ export function Home() {
               </a>
             ))}
           </p>
+          <figure className="m-0 mt-5 flex max-w-[34rem] flex-col gap-1.5">
+            <blockquote
+              lang="zh-Hans"
+              className="m-0 text-[17px] leading-[1.75]"
+              style={{ fontFamily: "'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', serif" }}
+            >
+              {profile.epigraph.zh}
+            </blockquote>
+            <p className="m-0 text-[16px] italic" style={{ color: "var(--ink-3)" }}>
+              {profile.epigraph.en}
+            </p>
+            <figcaption className="text-[14px]" style={{ color: "var(--ink-3)" }}>
+              {profile.epigraph.source}
+            </figcaption>
+          </figure>
         </div>
       </section>
+
+      <Section>
+        <SectionHead>Outside the lab</SectionHead>
+        <p className="m-0">{profile.outside.text}</p>
+        <div className="grid max-w-[540px] grid-cols-3 gap-2 sm:gap-3">
+          {profile.outside.photos.map((p) => (
+            <figure key={p.src} className="m-0 flex flex-col gap-1">
+              <img
+                src={p.src}
+                alt={p.alt}
+                width={900}
+                height={1599}
+                loading="lazy"
+                className="block aspect-[9/16] w-full object-cover"
+              />
+              <figcaption className="text-[13px] leading-snug" style={{ color: "var(--ink-3)" }}>
+                {p.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
 
       <Section>
         <SectionHead>Research interests</SectionHead>

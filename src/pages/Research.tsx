@@ -8,6 +8,8 @@ import type { RefKind } from "../content/cv";
 import { permutations } from "../content/findings";
 import { praxis, syllabus } from "../content/praxis";
 import { profile, threads } from "../content/profile";
+import { projects } from "../content/projects";
+import type { Project } from "../content/projects";
 
 const KINDS: RefKind[] = ["preprint", "open-science", "in-prep", "presented"];
 
@@ -21,6 +23,46 @@ function Points({ items }: { items: readonly string[] }) {
   );
 }
 
+/** One project card: figure, label, title, clamped abstract, Read more. */
+function ProjectCard({ project: p }: { project: Project }) {
+  const external = p.href.startsWith("http");
+  return (
+    <article className="flex flex-col gap-3.5">
+      {p.figure && (
+        <div
+          className="flex aspect-[16/10] items-center justify-center border bg-white p-4"
+          style={{ borderColor: "var(--rule-2)" }}
+        >
+          <img
+            src={p.figure.src}
+            alt={p.figure.alt}
+            width={p.figure.width}
+            height={p.figure.height}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </div>
+      )}
+      <p
+        className="m-0 text-[14px] tracking-[0.06em] uppercase"
+        style={{ color: "var(--ink-3)" }}
+      >
+        {p.label}
+      </p>
+      <h2 className="m-0 text-[26px] leading-[1.25] font-semibold">{p.title}</h2>
+      <p className="m-0 line-clamp-4 text-[17px]">{p.abstract}</p>
+      <a
+        href={p.href}
+        className="inline-flex min-h-[44px] items-center self-start border border-[var(--ink)] px-[18px] text-[14px] tracking-[0.08em] text-[var(--ink)] uppercase no-underline transition-colors hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+        aria-label={`Read more: ${p.title}`}
+        {...(external ? { rel: "noopener" } : {})}
+      >
+        Read more
+      </a>
+    </article>
+  );
+}
+
 export function Research() {
   return (
     <Page current="/research/">
@@ -28,17 +70,21 @@ export function Research() {
         <h1 className="m-0 text-[clamp(1.9rem,4.5vw,2.25rem)] leading-[1.2] font-semibold">
           Research
         </h1>
-        <p className="m-0" style={{ color: "var(--ink-3)" }}>
-          <a href="#benchmark">Voice and fMRI benchmark</a> ·{" "}
-          {threads.map((t) => (
-            <span key={t.key}>
-              <a href={`#${t.key}`}>{t.title}</a> ·{" "}
-            </span>
-          ))}
-          <a href="#praxis">{praxis.name}</a> · <a href="#software">Software</a> ·{" "}
-          <a href="#publications">Publications</a>
-        </p>
       </Section>
+
+      <section
+        aria-label="Projects"
+        className="relative left-1/2 grid w-[min(1040px,calc(100vw-48px))] -translate-x-1/2 grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] gap-x-10 gap-y-14"
+      >
+        {projects.map((p) => (
+          <ProjectCard key={p.key} project={p} />
+        ))}
+      </section>
+
+      <p className="m-0 text-[16px]" style={{ color: "var(--ink-3)" }}>
+        Also on this page: <a href="#praxis">{praxis.name}</a> · <a href="#software">Software</a> ·{" "}
+        <a href="#publications">Publications</a>
+      </p>
 
       <Section id="benchmark">
         <SectionHead>Voice and fMRI benchmark</SectionHead>
